@@ -8,15 +8,15 @@
   "rewrites": [
     {
       "source": "/bio",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/bio/",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/((?!assets/|images/|manifest\\.json|robots\\.txt|sitemap\\.xml).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
