@@ -129,7 +129,7 @@ export function BelongSection() {
                 aria-live="polite"
               >
                 <div className="belong-symbol-card__header">
-                  <strong style={{ color: activeSymbolData.color }}>
+                  <strong>
                     {activeSymbolData.title} — {activeSymbolData.meaning}
                   </strong>
                   <span className="belong-symbol-card__ref">{activeSymbolData.scripture}</span>

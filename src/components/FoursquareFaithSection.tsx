@@ -52,8 +52,20 @@ export function FoursquareFaithSection() {
           </h2>
 
           <p className="faith-header__subtitle">
-            Quatro símbolos, uma única mensagem central: a obra completa e transformadora de Jesus
-            Cristo para toda a humanidade.
+            Os quatro símbolos da Igreja do Evangelho Quadrangular representam a salvação, o
+            batismo no Espírito Santo, a cura divina e a segunda vinda de Jesus Cristo.
+          </p>
+          <p className="faith-header__subtitle">
+            Na tradição da igreja, os símbolos da bandeira se relacionam com os quatro Evangelhos
+            e com os rostos de homem, leão, boi e águia da visão de Ezequiel. O formato quadrado
+            expressa a plenitude da mensagem do evangelho.{' '}
+            <a
+              href="https://quadrangular.org/a-quadrangular/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conheça a história e a doutrina da Quadrangular
+            </a>.
           </p>
 
           <p className="faith-header__verse">{CHURCH_INFO.mottoVerse}</p>

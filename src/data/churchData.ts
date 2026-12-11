@@ -2,6 +2,13 @@
 
 export type SymbolKey = 'cross' | 'dove' | 'chalice' | 'crown';
 
+const SYMBOL_COLORS: Record<SymbolKey, string> = {
+  cross: 'var(--color-ieq-red)',
+  dove: 'var(--color-ieq-yellow)',
+  chalice: 'var(--color-ieq-blue)',
+  crown: 'var(--color-ieq-purple)',
+};
+
 export interface FoursquareSymbolInfo {
   key: SymbolKey;
   title: string;
@@ -131,51 +138,51 @@ export const CHURCH_INFO = {
 export const FOURSQUARE_SYMBOLS: FoursquareSymbolInfo[] = [
   {
     key: 'cross',
-    title: 'A Cruz',
-    pillar: 'Jesus Salva',
+    title: 'Cruz vermelha',
+    pillar: 'Salvação',
     meaning: 'Jesus Cristo, o Salvador',
-    gospelFace: 'Evangelho de Lucas • O Filho do Homem',
-    scripture: 'João 3:16 • Tito 3:5',
+    gospelFace: 'Lucas • Rosto de homem',
+    scripture: 'Lucas 19:10',
     verseQuote: '“Porque o Filho do Homem veio buscar e salvar o que se havia perdido.”',
-    color: '#E53935',
+    color: SYMBOL_COLORS.cross,
     description:
-      'Representa o sacrifício redentor de Jesus Cristo na cruz para perdão dos pecados, reconciliação com Deus e vida eterna para todo aquele que crê.',
+      'A cruz lembra o sacrifício de Jesus e o sangue que ele derramou para nos salvar e reconciliar com Deus.',
   },
   {
     key: 'dove',
-    title: 'A Pomba',
-    pillar: 'Espírito Santo',
+    title: 'Pomba amarela',
+    pillar: 'Batismo no Espírito Santo',
     meaning: 'Jesus Cristo, o Batizador com o Espírito Santo',
-    gospelFace: 'Evangelho de João • O Filho de Deus',
-    scripture: 'Atos 1:8 • Atos 2:4',
+    gospelFace: 'João • Rosto de leão',
+    scripture: 'Atos 1:8',
     verseQuote: '“Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós.”',
-    color: '#2196F3',
+    color: SYMBOL_COLORS.dove,
     description:
-      'Simboliza o revestimento de poder, consolo, sabedoria e comunhão íntima do Espírito Santo capacitando a igreja a viver e testemunhar Cristo.',
+      'A pomba representa o batismo no Espírito Santo e o poder que ele dá à igreja para testemunhar de Cristo.',
   },
   {
     key: 'chalice',
-    title: 'O Cálice',
-    pillar: 'Cura Divina',
-    meaning: 'Jesus Cristo, o Grande Médico',
-    gospelFace: 'Evangelho de Marcos • O Servo Fiel',
-    scripture: 'Isaías 53:5 • Tiago 5:14-15',
-    verseQuote: '“Verdadeiramente Ele tomou sobre si as nossas enfermidades e as nossas dores.”',
-    color: '#FFBF00',
+    title: 'Cálice azul',
+    pillar: 'Cura divina',
+    meaning: 'Jesus Cristo, o Médico dos médicos',
+    gospelFace: 'Marcos • Rosto de boi',
+    scripture: 'Isaías 53:4',
+    verseQuote: '“Verdadeiramente, ele tomou sobre si as nossas enfermidades e as nossas dores levou sobre si.”',
+    color: SYMBOL_COLORS.chalice,
     description:
-      'Expressa o poder compassivo de Jesus para curar e restaurar integralmente o corpo, a alma, as emoções e os lares.',
+      'O cálice simboliza a cura divina e lembra o poder de Jesus para curar e restaurar.',
   },
   {
     key: 'crown',
-    title: 'A Coroa',
-    pillar: 'Rei que Há de Vir',
-    meaning: 'Jesus Cristo, o Rei Eterno',
-    gospelFace: 'Evangelho de Mateus • O Messias Rei',
-    scripture: 'Apocalipse 19:16 • 1 Tessalonicenses 4:16-17',
-    verseQuote: '“Rei dos reis e Senhor dos senhores — Ele voltará em glória e majestade.”',
-    color: '#8B5CF6',
+    title: 'Coroa roxa',
+    pillar: 'Segunda vinda de Cristo',
+    meaning: 'Jesus Cristo, o Rei que há de vir',
+    gospelFace: 'Mateus • Rosto de águia',
+    scripture: 'Apocalipse 22:12',
+    verseQuote: '“E eis que cedo venho.”',
+    color: SYMBOL_COLORS.crown,
     description:
-      'Anuncia a esperança viva e gloriosa da segunda vinda de Jesus Cristo e o estabelecimento eterno do Seu Reino de justiça e paz.',
+      'A coroa representa a realeza de Cristo e a esperança de que ele voltará como Rei.',
   },
 ];
 
@@ -190,7 +197,7 @@ export const WEEKLY_SCHEDULE: ScheduleItem[] = [
     endHour: '11:00',
     secondaryTime: { startHour: '19:00', endHour: '21:00' },
     image: '/images/agenda-domingo.webp',
-    accentColor: '#E53935',
+    accentColor: SYMBOL_COLORS.cross,
     symbolKey: 'cross',
     description:
       'Nosso grande encontro semanal da família em dois horários (manhã às 09h30 e noite às 19h00). Tempo de adoração congregacional, comunhão fraterna, intercessão e exposição bíblica transformadora.',
@@ -205,7 +212,7 @@ export const WEEKLY_SCHEDULE: ScheduleItem[] = [
     startHour: '14:30',
     endHour: '16:00',
     image: '/images/agenda-terca.webp',
-    accentColor: '#2196F3',
+    accentColor: SYMBOL_COLORS.dove,
     symbolKey: 'dove',
     description:
       'Uma tarde consagrada à oração intercessória, aprendizado profundo sobre a Palavra de Deus e fortalecimento da fé. Venha aprender sobre as Escrituras e buscar a direção de Deus.',
@@ -220,7 +227,7 @@ export const WEEKLY_SCHEDULE: ScheduleItem[] = [
     startHour: '20:00',
     endHour: '21:30',
     image: '/images/agenda-quarta.webp',
-    accentColor: '#FFBF00',
+    accentColor: SYMBOL_COLORS.chalice,
     symbolKey: 'chalice',
     description:
       'Culto no meio da semana dedicado ao renovo espiritual, clamor pelas famílias, testemunhos e exercício vivo da fé cristã diante dos desafios diários.',
@@ -235,7 +242,7 @@ export const WEEKLY_SCHEDULE: ScheduleItem[] = [
     startHour: '19:30',
     endHour: '21:30',
     image: '/images/agenda-sabado.webp',
-    accentColor: '#8B5CF6',
+    accentColor: SYMBOL_COLORS.crown,
     symbolKey: 'crown',
     description:
       'Reunião vibrante voltada à juventude e adolescentes, com louvor intenso, amizades saudáveis, comunhão sincera e mensagens conectadas aos desafios da geração atual.',
@@ -267,10 +274,10 @@ export const FIRST_VISIT_FAQ = [
 ];
 
 export const MARQUEE_ITEMS = [
-  { text: 'JESUS SALVA', color: '#E53935' },
-  { text: 'ESPÍRITO SANTO', color: '#2196F3' },
-  { text: 'CURA DIVINA', color: '#FFBF00' },
-  { text: 'REI QUE HÁ DE VIR', color: '#8B5CF6' },
+  ...FOURSQUARE_SYMBOLS.map(({ pillar, color }) => ({
+    text: pillar.toLocaleUpperCase('pt-BR'),
+    color,
+  })),
   { text: 'AMOR E ACOLHIMENTO', color: '#E5AE60' },
   { text: 'COMUNHÃO EM FAMÍLIA', color: '#E5AE60' },
   { text: 'QUADRANGULAR CAMPO LARGO', color: '#E5AE60' },
