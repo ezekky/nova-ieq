@@ -63,8 +63,8 @@ export const CHURCH_INFO = {
       'https://maps.google.com/maps?q=Rua%20Joaquim%20Ribas%20de%20Andrade,%201137,%20Campo%20Largo%20-%20PR&t=&z=16&ie=UTF8&iwloc=&output=embed',
   },
   social: {
-    instagram: 'https://www.instagram.com/explore/search/keyword/?q=quadrangular%20campo%20largo',
-    facebook: 'https://www.facebook.com/search/top/?q=Igreja%20Quadrangular%20Campo%20Largo',
+    instagram: 'https://www.instagram.com/ieqcampolargo/',
+    facebook: 'https://www.facebook.com/quadrangularcampolargo/',
     youtube: 'https://www.youtube.com/results?search_query=Igreja+Quadrangular+Campo+Largo',
   },
   giving: {

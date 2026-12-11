@@ -40,6 +40,7 @@ const siteEntities = [
     address,
     email: CHURCH_INFO.contact.email,
     telephone: `+${CHURCH_INFO.contact.phoneRaw}`,
+    sameAs: [CHURCH_INFO.social.instagram, CHURCH_INFO.social.facebook],
     taxID: CHURCH_INFO.cnpj,
     location: church,
   },
