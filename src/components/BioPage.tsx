@@ -1,10 +1,10 @@
 // src/components/BioPage.tsx
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   buildIcsContent,
   CHURCH_INFO,
-  getNextServiceStatus,
   WEEKLY_SCHEDULE,
+  type NextServiceStatus,
   type ScheduleItem,
 } from '../data/churchData';
 import {
@@ -29,7 +29,7 @@ import {
 import { useSpotlightPointer } from '../hooks/useMotion';
 
 interface BioPageProps {
-  onNavigateHome: () => void;
+  nextService: NextServiceStatus | null;
   onOpenVisit: (serviceTitle?: string) => void;
   onOpenPrayer: () => void;
   onOpenPrivacy: () => void;
@@ -50,27 +50,17 @@ function downloadBioIcs(item: ScheduleItem) {
 }
 
 export function BioPage({
-  onNavigateHome,
+  nextService,
   onOpenVisit,
   onOpenPrayer,
   onOpenPrivacy,
   onNotify,
 }: BioPageProps) {
   const onPointerMove = useSpotlightPointer();
-  const nextService = useMemo(() => getNextServiceStatus(), []);
 
   const [scheduleExpanded, setScheduleExpanded] = useState(false);
   const [pixExpanded, setPixExpanded] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = 'Links Oficiais — Igreja Quadrangular Campo Largo';
-    window.scrollTo(0, 0);
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
 
   const handleShare = async () => {
     const shareUrl = window.location.href;
@@ -125,14 +115,7 @@ export function BioPage({
       <main className="bio-shell" id="main-content">
         {/* Top Utility Row */}
         <div className="bio-topbar">
-          <a
-            href="/"
-            className="bio-topbar__btn"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
-          >
+          <a href="/" className="bio-topbar__btn">
             <GlobeIcon size={15} />
             <span>Site completo</span>
           </a>
@@ -172,15 +155,19 @@ export function BioPage({
           <p className="bio-profile__tagline">{CHURCH_INFO.tagline}</p>
 
           {/* Live Next Worship Indicator */}
-          <button
-            type="button"
+          <a
+            href="/#programacao"
             className="bio-live-pill"
-            onClick={() => setScheduleExpanded(true)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              setScheduleExpanded(true);
+            }}
           >
             <span className="bio-live-pill__dot" aria-hidden="true" />
             <ClockIcon size={14} />
-            <span>{nextService.displayLabel}</span>
-          </button>
+            <span>{nextService?.displayLabel ?? 'Horários dos cultos'}</span>
+          </a>
         </header>
 
         {/* Staggered Action Links Stack */}
@@ -434,10 +421,6 @@ export function BioPage({
             className="bio-card"
             onPointerMove={onPointerMove}
             style={{ '--bio-delay': '295ms' } as React.CSSProperties}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome();
-            }}
           >
             <span className="spotlight-orb" aria-hidden="true" />
             <div className="bio-card__icon">

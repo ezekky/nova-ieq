@@ -1695,12 +1695,15 @@ ul {
    12. SCROLL REVEAL SYSTEM
 ============================================================================ */
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
   transition:
     opacity 540ms var(--ease-out),
     transform 540ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-revealed='false'] {
+  opacity: 0;
+  transform: translateY(18px);
 }
 
 [data-reveal][data-revealed='true'] {
@@ -2558,22 +2561,22 @@ ul {
 }
 
 /* Multi-Variant Scroll Reveal System */
-[data-reveal='left'] {
+[data-reveal='left'][data-revealed='false'] {
   opacity: 0;
   transform: translate3d(-26px, 0, 0);
 }
 
-[data-reveal='right'] {
+[data-reveal='right'][data-revealed='false'] {
   opacity: 0;
   transform: translate3d(26px, 0, 0);
 }
 
-[data-reveal='scale'] {
+[data-reveal='scale'][data-revealed='false'] {
   opacity: 0;
   transform: scale(0.955) translate3d(0, 14px, 0);
 }
 
-[data-reveal='clip'] {
+[data-reveal='clip'][data-revealed='false'] {
   opacity: 0;
   transform: scale(0.97) translate3d(0, 16px, 0);
 }

@@ -81,6 +81,8 @@ export function useScrollRevealObserver(routeKey = 'home'): void {
           if (entry.isIntersecting) {
             entry.target.setAttribute('data-revealed', 'true');
             observer.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top >= window.innerHeight) {
+            entry.target.setAttribute('data-revealed', 'false');
           }
         }
       },

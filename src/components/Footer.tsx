@@ -1,6 +1,7 @@
 // src/components/Footer.tsx
 import React from 'react';
 import { CHURCH_INFO, WEEKLY_SCHEDULE, type ScheduleItem } from '../data/churchData';
+import { SITE_PAGES } from '../data/sitePages';
 import {
   ArrowRightIcon,
   ClockIcon,
@@ -16,6 +17,7 @@ import {
 } from './Icons';
 
 interface FooterProps {
+  currentYear?: number;
   onOpenVisit: () => void;
   onOpenPrayer: () => void;
   onOpenPrivacy: () => void;
@@ -23,13 +25,12 @@ interface FooterProps {
 }
 
 export function Footer({
+  currentYear,
   onOpenVisit,
   onOpenPrayer,
   onOpenPrivacy,
   onSelectSchedule,
 }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
   const handleSmoothNav = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     const target = document.getElementById(id);
@@ -196,6 +197,9 @@ export function Footer({
                 </a>
               </li>
               <li>
+                <a href={SITE_PAGES.bio.path}>Links e contato da igreja</a>
+              </li>
+              <li>
                 <button type="button" className="footer-text-btn" onClick={onOpenVisit}>
                   Planeje sua visita
                 </button>
@@ -263,8 +267,8 @@ export function Footer({
         {/* Bottom Copyright & Legal Bar */}
         <div className="site-footer__bottom">
           <p className="site-footer__copyright">
-            © {currentYear} {CHURCH_INFO.name} • CNPJ {CHURCH_INFO.cnpj}. Todos os direitos
-            reservados.
+            © {currentYear ? `${currentYear} ` : ''}
+            {CHURCH_INFO.name} • CNPJ {CHURCH_INFO.cnpj}. Todos os direitos reservados.
           </p>
           <div className="site-footer__legal-links">
             <button type="button" className="footer-legal-btn" onClick={onOpenPrivacy}>

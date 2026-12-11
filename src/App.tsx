@@ -23,7 +23,7 @@ import {
   useScrollRevealObserver,
   type NavSectionId,
 } from './hooks/useMotion';
-import { CHURCH_INFO, type ScheduleItem } from './data/churchData';
+import { CHURCH_INFO, getNextServiceStatus, type ScheduleItem } from './data/churchData';
 import { ArrowUpIcon, CheckIcon, WhatsAppIcon } from './components/Icons';
 
 const SECTION_IDS: NavSectionId[] = [
@@ -35,16 +35,7 @@ const SECTION_IDS: NavSectionId[] = [
   'contato',
 ];
 
-function isBioRoute(pathname: string): boolean {
-  const clean = pathname.replace(/\/+$/, '').toLowerCase();
-  return clean === '/bio';
-}
-
-export function App() {
-  const [isBio, setIsBio] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? isBioRoute(window.location.pathname) : false
-  );
-
+export function App({ isBio }: { isBio: boolean }) {
   useScrollRevealObserver(isBio ? 'bio' : 'home');
   const activeSection = useActiveSection(SECTION_IDS);
 
@@ -57,23 +48,18 @@ export function App() {
   const [selectedSchedule, setSelectedSchedule] = useState<ScheduleItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
+  const [localTime, setLocalTime] = useState<Date | null>(null);
+  const nextService = useMemo(
+    () => (localTime ? getNextServiceStatus(localTime) : null),
+    [localTime]
+  );
 
   const notify = useCallback((msg: string) => {
     setToastMessage(msg);
   }, []);
 
   useEffect(() => {
-    const onPopState = () => {
-      setIsBio(isBioRoute(window.location.pathname));
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const navigateHome = useCallback(() => {
-    window.history.pushState(null, '', '/');
-    setIsBio(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    setLocalTime(new Date());
   }, []);
 
   useEffect(() => {
@@ -147,7 +133,7 @@ export function App() {
 
       {isBio ? (
         <BioPage
-          onNavigateHome={navigateHome}
+          nextService={nextService}
           onOpenVisit={(serviceTitle) => handleOpenVisit(serviceTitle)}
           onOpenPrayer={() => handleOpenPrayer()}
           onOpenPrivacy={() => setPrivacyOpen(true)}
@@ -163,19 +149,24 @@ export function App() {
 
           <main id="main-content">
             <Hero
+              nextService={nextService}
               onOpenVisit={() => handleOpenVisit()}
               onSelectSchedule={(item) => setSelectedSchedule(item)}
             />
             <BelongSection />
             <FoursquareFaithSection />
             <WalkTogetherSection onOpenVisit={() => handleOpenVisit()} />
-            <ScheduleSection onSelectSchedule={(item) => setSelectedSchedule(item)} />
+            <ScheduleSection
+              nextService={nextService}
+              onSelectSchedule={(item) => setSelectedSchedule(item)}
+            />
             <FirstVisitBanner onOpenVisit={() => handleOpenVisit()} />
             <PrayerSection onOpenPrayer={handleOpenPrayer} />
             <GivingSection onNotify={notify} />
           </main>
 
           <Footer
+            currentYear={localTime?.getFullYear()}
             onOpenVisit={() => handleOpenVisit()}
             onOpenPrayer={() => handleOpenPrayer()}
             onOpenPrivacy={() => setPrivacyOpen(true)}

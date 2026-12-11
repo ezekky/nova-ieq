@@ -1,9 +1,9 @@
 // src/components/Hero.tsx
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   CHURCH_INFO,
   FOURSQUARE_SYMBOLS,
-  getNextServiceStatus,
+  type NextServiceStatus,
   type ScheduleItem,
 } from '../data/churchData';
 import {
@@ -15,16 +15,15 @@ import {
 import { useImageParallax } from '../hooks/useMotion';
 
 interface HeroProps {
+  nextService: NextServiceStatus | null;
   onOpenVisit: () => void;
   onSelectSchedule: (item: ScheduleItem) => void;
 }
 
-export function Hero({ onOpenVisit, onSelectSchedule }: HeroProps) {
+export function Hero({ nextService, onOpenVisit, onSelectSchedule }: HeroProps) {
   const parallaxRef = useImageParallax<HTMLImageElement>(0.09, 1.05);
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
   const [tooltipWarm, setTooltipWarm] = useState(false);
-
-  const nextService = useMemo(() => getNextServiceStatus(), []);
 
   const handleScrollToSchedule = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -158,16 +157,20 @@ export function Hero({ onOpenVisit, onSelectSchedule }: HeroProps) {
 
           {/* Live Next Worship Service Smart Pill */}
           <div className="hero__live-bar">
-            <button
-              type="button"
+            <a
+              href="#programacao"
               className="hero-next-pill"
-              onClick={() => onSelectSchedule(nextService.item)}
+              onClick={(event) => {
+                if (!nextService || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onSelectSchedule(nextService.item);
+              }}
             >
               <span className="hero-next-pill__pulse" aria-hidden="true" />
               <ClockIcon size={14} />
-              <span>{nextService.displayLabel}</span>
+              <span>{nextService?.displayLabel ?? 'Horários dos cultos'}</span>
               <ArrowRightIcon size={13} className="hero-next-pill__arrow" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

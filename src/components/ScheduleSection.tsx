@@ -1,20 +1,20 @@
 // src/components/ScheduleSection.tsx
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
-  getNextServiceStatus,
   WEEKLY_SCHEDULE,
+  type NextServiceStatus,
   type ScheduleItem,
 } from '../data/churchData';
 import { ArrowRightIcon, CalendarIcon, ClockIcon, FoursquareSymbolIcon } from './Icons';
 import { useSpotlightPointer } from '../hooks/useMotion';
 
 interface ScheduleSectionProps {
+  nextService: NextServiceStatus | null;
   onSelectSchedule: (item: ScheduleItem) => void;
 }
 
-export function ScheduleSection({ onSelectSchedule }: ScheduleSectionProps) {
+export function ScheduleSection({ nextService, onSelectSchedule }: ScheduleSectionProps) {
   const onPointerMove = useSpotlightPointer();
-  const nextService = useMemo(() => getNextServiceStatus(), []);
 
   return (
     <section
@@ -28,7 +28,7 @@ export function ScheduleSection({ onSelectSchedule }: ScheduleSectionProps) {
         <div className="schedule-header" data-reveal="up">
           <div className="schedule-header__left">
             <h2 id="schedule-heading" className="schedule-header__title">
-              Agenda da Semana
+              Horários dos cultos
             </h2>
             <span className="schedule-header__line" aria-hidden="true" />
           </div>
@@ -38,7 +38,7 @@ export function ScheduleSection({ onSelectSchedule }: ScheduleSectionProps) {
         <div className="schedule-grid" role="list">
           {WEEKLY_SCHEDULE.map((item, idx) => {
             const delays = [0, 65, 115, 155];
-            const isNext = nextService.item.id === item.id;
+            const isNext = nextService?.item.id === item.id;
             return (
               <article
                 key={item.id}
