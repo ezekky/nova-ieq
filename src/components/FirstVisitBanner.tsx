@@ -1,12 +1,14 @@
 // src/components/FirstVisitBanner.tsx
 import React, { useState } from 'react';
-import { FIRST_VISIT_FAQ } from '../data/churchData';
-import { ArrowRightIcon, ChevronDownIcon } from './Icons';
+import { CHURCH_INFO, FIRST_VISIT_FAQ, WEEKLY_SCHEDULE } from '../data/churchData';
+import { ArrowRightIcon, ChevronDownIcon, MapPinIcon } from './Icons';
 import { useImageParallax } from '../hooks/useMotion';
 
 interface FirstVisitBannerProps {
   onOpenVisit: () => void;
 }
+
+const sundayService = WEEKLY_SCHEDULE.find((service) => service.dayOfWeekIndex === 0);
 
 export function FirstVisitBanner({ onOpenVisit }: FirstVisitBannerProps) {
   const bannerParallaxRef = useImageParallax<HTMLImageElement>(0.06, 1.05);
@@ -38,10 +40,12 @@ export function FirstVisitBanner({ onOpenVisit }: FirstVisitBannerProps) {
 
           <div className="first-visit-banner__content">
             <h2 id="first-visit-heading" className="first-visit-banner__title">
-              Primeira vez aqui?
+              Visite a Igreja Quadrangular em Campo Largo
             </h2>
             <p className="first-visit-banner__desc">
-              Será um prazer receber você! Planeje sua visita e saiba o que esperar.
+              Estamos na {CHURCH_INFO.address.fullDisplay}, CEP {CHURCH_INFO.address.postalCode}.{' '}
+              {sundayService && <>Os cultos de domingo são às {sundayService.time}. </>}
+              Confira os <a href="#programacao">horários dos cultos durante a semana</a>.
             </p>
             <div className="first-visit-banner__actions">
               <button
@@ -52,6 +56,15 @@ export function FirstVisitBanner({ onOpenVisit }: FirstVisitBannerProps) {
                 <span>Planeje sua visita</span>
                 <ArrowRightIcon size={16} className="btn__icon-arrow" />
               </button>
+              <a
+                href={CHURCH_INFO.maps.googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--hero-outline"
+              >
+                <MapPinIcon size={16} />
+                Como chegar
+              </a>
             </div>
           </div>
         </div>

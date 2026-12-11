@@ -1327,6 +1327,11 @@ ul {
   margin-bottom: 22px;
 }
 
+.first-visit-banner__desc a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 /* ============================================================================
    10. "PEDIDO DE ORAÇÃO" HORIZONTAL EDITORIAL BANNER
 ============================================================================ */

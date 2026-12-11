@@ -30,8 +30,19 @@ export interface ScheduleItem {
   audience: string;
 }
 
+const churchName = 'Igreja do Evangelho Quadrangular Campo Largo';
+const churchAddress = {
+  street: 'Rua Joaquim Ribas de Andrade, 1137',
+  neighborhood: 'Centro',
+  city: 'Campo Largo',
+  state: 'PR',
+  postalCode: '83601-100',
+};
+const fullAddress = `${churchAddress.street} — ${churchAddress.neighborhood}, ${churchAddress.city}, ${churchAddress.state}`;
+const mapAddress = `${fullAddress}, ${churchAddress.postalCode}`;
+
 export const CHURCH_INFO = {
-  name: 'Igreja do Evangelho Quadrangular Campo Largo',
+  name: churchName,
   shortName: 'Quadrangular Campo Largo',
   legalEntity: 'Cruzada Nacional de Evangelização — IEQ Campo Largo',
   tagline: 'Mais que uma igreja, uma família para você.',
@@ -40,12 +51,8 @@ export const CHURCH_INFO = {
   mottoVerse: '“Jesus Cristo é o mesmo ontem, e hoje, e eternamente.” — Hebreus 13:8',
   cnpj: '62.955.505/0558-16',
   address: {
-    street: 'Rua Joaquim Ribas de Andrade, 1137',
-    neighborhood: 'Centro',
-    city: 'Campo Largo',
-    state: 'PR',
-    postalCode: '83601-100',
-    fullDisplay: 'Rua Joaquim Ribas de Andrade, 1137 — Campo Largo, PR',
+    ...churchAddress,
+    fullDisplay: fullAddress,
   },
   contact: {
     email: 'contato@ieqcampolargo.com.br',
@@ -55,12 +62,10 @@ export const CHURCH_INFO = {
       'https://wa.me/5541999902824?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Igreja%20Quadrangular%20Campo%20Largo%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.',
   },
   maps: {
-    googleMapsSearchUrl:
-      'https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Ribas+de+Andrade,+1137,+Campo+Largo+-+PR,+83601-100',
-    wazeUrl:
-      'https://waze.com/ul?q=Rua%20Joaquim%20Ribas%20de%20Andrade%2C%201137%2C%20Campo%20Largo%2C%20PR&navigate=yes',
-    embedUrl:
-      'https://maps.google.com/maps?q=Rua%20Joaquim%20Ribas%20de%20Andrade,%201137,%20Campo%20Largo%20-%20PR&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    googleMapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${churchName}, ${mapAddress}`)}`,
+    googleMapsDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapAddress)}`,
+    wazeUrl: `https://waze.com/ul?q=${encodeURIComponent(mapAddress)}&navigate=yes`,
+    embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(mapAddress)}&z=16&output=embed`,
   },
   social: {
     instagram: 'https://www.instagram.com/ieqcampolargo/',
