@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quadrangularcampolargo.com.br/sitemap.xml
+Sitemap: https://www.quadrangularcampolargo.com.br/sitemap.xml

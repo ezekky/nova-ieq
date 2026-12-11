@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://quadrangularcampolargo.com.br';
+export const SITE_URL = 'https://www.quadrangularcampolargo.com.br';
 
 export const SITE_PAGES = {
   home: {
