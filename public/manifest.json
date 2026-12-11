@@ -1,0 +1,23 @@
+{
+  "name": "Igreja Quadrangular Campo Largo",
+  "short_name": "IEQ Campo Largo",
+  "description": "Site oficial da Igreja do Evangelho Quadrangular em Campo Largo, PR. Mais que uma igreja, uma família para você.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/images/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/og-emblema.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
